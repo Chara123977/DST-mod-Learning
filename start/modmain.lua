@@ -39,13 +39,23 @@ AddPrefabPostInit("tentaclespike", function(inst)
     end
 end)
 
-AddPrefabPostInit("alterguardianhat", function(inst,owner)
+AddPrefabPostInit("alterguardianhat_projectile",function(inst)
     if not GLOBAL.TheWorld.ismastersim then
         return
     end
-    if owner and owner.components.hunger then
-        owner:AddDebuff("hungerregenbuff", "hungerregenbuff")
-    end
-    if true then
+    if inst.components.combat then
+        inst.components.combat:SetDefaultDamage(0)
+        inst:AddComponent("planardamage")
+        inst.components.planardamage:SetBaseDamage(TUNING.ALTERGUARDIANHAT_GESTALT_DAMAGE)
     end
 end)
+
+-- AddPrefabPostInit("alterguardianhat", function(inst)
+--     if not GLOBAL.TheWorld.ismastersim then
+--         return
+--     end
+--     owner = inst.components.inventoryitem.owner
+--     if owner.components.hunger~=nil then
+--         owner:AddDebuff("hungerregenbuff", "hungerregenbuff")
+--     end
+-- end)
