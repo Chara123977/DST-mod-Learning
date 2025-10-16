@@ -50,12 +50,26 @@ AddPrefabPostInit("alterguardianhat_projectile",function(inst)
     end
 end)
 
--- AddPrefabPostInit("alterguardianhat", function(inst)
---     if not GLOBAL.TheWorld.ismastersim then
---         return
---     end
---     owner = inst.components.inventoryitem.owner
---     if owner.components.hunger~=nil then
---         owner:AddDebuff("hungerregenbuff", "hungerregenbuff")
---     end
--- end)
+AddPrefabPostInit("alterguardianhat", function(inst)
+    if not GLOBAL.TheWorld.ismastersim then
+        return
+    end
+    if inst.components.equippable then
+        local oldonequip = inst.components.equippable.SetOnEquip
+        local oldonupequip = inst.components.equippable.SetOnUnequip
+        inst.components.equippable:SetOnEquip(function(inst, owner)
+            print(owner.userid .. " equipped the Alter Guardian Hat")
+            oldonequip(inst, owner)
+            if owner:HasTag("player") and owner.components.hunger~=nil then
+                owner:AddDebuff("hungerregenbuff", "hungerregenbuff")
+            end
+        inst.components.equippable.SetOnUnequip = function(inst, owner)
+            oldonupequip(inst, owner)
+            if owner:HasTag("player") and owner.components.hunger~=nil then     
+                    owner:RemoveDebuff("hungerregenbuff")
+                end
+            end
+        end)
+    end
+    --还要把5宝珠的伤害计算逻辑改一下
+end)
